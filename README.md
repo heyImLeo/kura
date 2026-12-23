@@ -92,4 +92,4 @@ Started from the [Cove Stack](https://github.com/mugnavo/cove-monorepo) monorepo
 
 ## License
 
-Add a `LICENSE` file (MIT is the usual choice for a personal open-source project) and name it here.
+Released under the Unlicense, see LICENSE.
