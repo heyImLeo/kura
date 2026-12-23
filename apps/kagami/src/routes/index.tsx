@@ -5,11 +5,5 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  /**
-   * Replace this component with your homepage or landing page,
-   * then delete the `components/_DELETE_ME_intro-page/` folder.
-   *
-   * Happy coding!
-   */
-  return 'Hello World';
+  return "Hello World";
 }

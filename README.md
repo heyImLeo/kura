@@ -1,143 +1,189 @@
-# kura
+# Kura
 
-This project was scaffolded from [Cove Stack](https://github.com/mugnavo/cove-monorepo) with [`create-cove`](https://github.com/mugnavo/create-cove).
+蔵 (kura) means storehouse. Kura is a monorepo of small open-source apps, each doing one thing well, all sharing one design language.
+
+It is a personal project: the apps are built for my own daily use, and to learn and practise modern full-stack tooling. Anyone is welcome to look around and try the demos.
+
+## Apps
+
+| App             | What it does                                                                                                                                                               | Status      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| **Kagami** (鏡) | A collection of small browser-only developer tools. Starts with a JSON explorer: text view and collapsible tree view, large files parsed in a Web Worker, command palette. | In progress |
+| **Hondana**     | Reading tracker. Imports Goodreads CSV and Kindle highlights (`My Clippings.txt`).                                                                                         | Planned     |
+| **Garō** (画廊) | Anime illustration gallery. Public to view, only the owner can add images, every image credits its source.                                                                 | Planned     |
+| **Shiori**      | Bookmarks for developer resources.                                                                                                                                         | Planned     |
+| **Miru**        | Anime watchlist.                                                                                                                                                           | Planned     |
+
+Each app lives in `apps/<name>` and deploys on its own.
+
+## Design
+
+One look across every app, kept in `packages/ui`: warm paper and ink neutrals with a matcha green accent, serif page titles, and light and dark themes. Components come from [shadcn/ui](https://ui.shadcn.com/).
+
+## Stack
+
+- [React](https://react.dev), TanStack [Start](https://tanstack.com/start/latest), [Router](https://tanstack.com/router/latest) and [Query](https://tanstack.com/query/latest)
+- [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) on [Base UI](https://base-ui.com/)
+- [Drizzle ORM](https://orm.drizzle.team/) and PostgreSQL, [Better Auth](https://better-auth.com/)
+- [Vite Plus](https://viteplus.dev/) (`vp`), [Nitro](https://nitro.build/), Vitest, Playwright
+- [Varlock](https://varlock.dev/) for environment variables, [evlog](https://www.evlog.dev/) for logging
 
 ```
-pnpm create cove -t monorepo
+├── apps
+│    └── kagami      # Developer tools (TanStack Start)
+├── packages
+│    ├── auth        # Better Auth
+│    ├── db          # Drizzle ORM, Drizzle Kit, PostgreSQL
+│    ├── logger      # Shared logging and structured errors
+│    └── ui          # shadcn/ui components and shared styles
+└── tools
+     └── tsconfig    # Shared TypeScript config
 ```
 
-- [React](https://react.dev) + TanStack [Start](https://tanstack.com/start/latest) + [Router](https://tanstack.com/router/latest) + [Query](https://tanstack.com/query/latest)
-- [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) + [Base UI](https://base-ui.com/) (base-rhea, [`--preset b1au68YWO`](https://ui.shadcn.com/create?preset=b1au68YWO&base=base&template=start&pointer=true))
-- [Drizzle ORM](https://orm.drizzle.team/) + PostgreSQL
-- [Better Auth](https://better-auth.com/)
-- [Vite Plus](https://viteplus.dev/) + [Nitro](https://nitro.build/)
+## Getting started
+
+Requires [Node.js](https://nodejs.org/en/download) 26 or newer (see `.nvmrc`), [pnpm](https://pnpm.io/installation) 12 and [Vite Plus](https://viteplus.dev/guide/#install-vp).
 
 ```sh
-├── apps
-│    ├── kagami                  # TanStack Start web app
-├── packages
-│    ├── auth                   # Better Auth
-│    ├── db                     # Drizzle ORM + Drizzle Kit + PostgreSQL
-│    ├── logger                 # Shared logging, safe defaults, and structured errors
-│    └── ui                     # shadcn/ui primitives & utils
-├── tools
-│    └── tsconfig               # Shared TypeScript configuration
-├── pnpm-workspace.yaml
-├── README.md
-└── vite.config.ts
+pnpm install
 ```
 
-## Getting Started
-
-#### Prerequisites
-
-- [Node.js](https://nodejs.org/en/download) >= 26
-- [pnpm](https://pnpm.io/installation) >= 12
-- [Vite Plus](https://viteplus.dev/guide/#install-vp) (`vp`)
-
-#### Setup
-
-1. [Use this template](https://github.com/new?template_name=cove-monorepo&template_owner=mugnavo) or create a project using our CLI:
-
-   ```
-   pnpm create cove -t monorepo
-   ```
-
-2. Create a `.env.local` file in `apps/kagami/` with your values, based on [`.env.schema`](./apps/kagami/.env.schema), then validate them:
+1. Create `apps/kagami/.env.local` from [`.env.schema`](./apps/kagami/.env.schema), then check it:
 
    ```sh
    vpr env:load
    ```
 
-3. Generate the initial migration with drizzle-kit, then apply to your database:
+2. Apply the database migrations (needs a running PostgreSQL):
 
    ```sh
-   vpr db generate
    vpr db migrate
    ```
 
-   https://orm.drizzle.team/docs/migrations
-
-4. Run the development server:
+3. Start the dev server at [http://localhost:3000](http://localhost:3000):
 
    ```sh
    vpr dev
    ```
 
-   The development server should now be running at [http://localhost:3000](http://localhost:3000).
+To also start a local PostgreSQL with Docker Compose, use `./dev.sh` (or `./dev.sh kagami` for one app).
 
-> [!TIP]
-> If you want to run a local Postgres instance via Docker Compose with the dev server, you can use the [dev.sh](./dev.sh) script:
->
-> ```sh
-> ./dev.sh # runs "vp run --recursive --parallel dev"
-> # or
-> ./dev.sh kagami # runs "vp run --filter=@repo/kagami dev"
-> ```
+## Scripts
 
-## Environment variables
+| Command                  | What it does                  |
+| ------------------------ | ----------------------------- |
+| `vpr dev`                | Run all apps in dev mode      |
+| `vpr lint`               | Oxlint with type checks       |
+| `vpr format`             | Format with Oxfmt             |
+| `vpr test`               | Unit tests (Vitest)           |
+| `vpr test:e2e`           | End-to-end tests (Playwright) |
+| `vpr ui add <component>` | Add a shadcn/ui component     |
+| `vpr fallow`             | Find dead code                |
 
-[Varlock](https://varlock.dev/) keeps the environment-variable contract in `apps/kagami/.env.schema` and generates types from it. Put local values, including secrets, in the uncommitted `apps/kagami/.env.local`, then run `vpr env:load` to validate them.
+CI runs format, lint, tests and build on every pull request.
 
-In application code, `import { ENV } from "varlock/env"` instead of reading `process.env` directly.
+## Deploying
 
-When adding another runnable app (e.g. a separate Hono server), provide it with its own schema and local env file. Keep environment ownership with the runnable app rather than its shared packages.
+Nitro builds for many hosts. Each app is deployed separately, for example Kagami to Vercel with its root directory set to `apps/kagami`.
 
-## Logging
+## Credits
 
-[evlog](https://www.evlog.dev/) is wired into the web app through Nitro and emits one structured event per request. Add a [drain](https://www.evlog.dev/integrate/adapters/overview) when production needs logs sent to your chosen provider.
-
-## Deploying to production
-
-The [vite config](./apps/kagami/vite.config.ts) is configured to use Nitro by default, which supports many [deployment presets](https://nitro.build/deploy) like Netlify, Vercel, Node.js, and more.
-
-Refer to the [TanStack Start hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for more information.
-
-## Issue watchlist
-
-- [Devtools releases](https://github.com/TanStack/devtools/releases) - TanStack Devtools is in alpha and may still have breaking changes.
-- [Nitro v3 RC](https://nitro.build/blog/v3-rc) - The template is configured with Nitro v3 RC by default.
-- [Drizzle ORM v1 RC](https://orm.drizzle.team/docs/relations-v1-v2) - Drizzle ORM v1 is in RC with relations v2.
-
-## Goodies
-
-#### Upgrading dependencies
-
-Dependency versions are pinned, so they may be slightly outdated when you create your project. To selectively upgrade packages, run `vpr deps` or `vpx taze@latest -Ilwr --maturity-period 3`.
-
-#### Scripts
-
-Check the root [package.json](./package.json) and each workspace package's `package.json` for the full list of available scripts.
-
-- **`auth:generate`** - Regenerate the [auth db schema](./packages/db/src/schema/auth.schema.ts) if you've made changes to your Better Auth [config](./packages/auth/src/auth.ts).
-- **`ui`** - The shadcn/ui CLI. (e.g. `vpr ui add button`)
-- **`format`**, **`lint`** - Run Oxfmt and Oxlint, or both via `vpr check`.
-- **`deps`** - Selectively upgrade dependencies via taze.
-
-#### Utilities
-
-- [`/auth/src/tanstack/middleware.ts`](./packages/auth/src/tanstack/middleware.ts) - Sample middleware for enforcing authentication on server functions & API routes.
-- [`/web/src/components/theme-toggle.tsx`](./apps/kagami/src/components/theme-toggle.tsx), [`/ui/lib/theme-provider.tsx`](./packages/ui/lib/theme-provider.tsx) - A theme toggle and provider for toggling between light and dark mode.
-
-#### Testing
-
-The [testing foundation](./.agents/testing.md) uses Vitest and Playwright and is intentionally lightweight. For short-lived prototypes, it can be safely ignored or removed.
-
-- `vpr test` (or Vite+'s built-in `vp test`) runs the Vitest unit and local integration tests once.
-- `vpr test watch` runs Vitest in watch mode.
-- `vpr test:e2e` builds the app and runs the Playwright end-to-end tests.
+Started from the [Cove Stack](https://github.com/mugnavo/cove-monorepo) monorepo template. Design inspiration for the gallery's reposting page comes from [joulev.dev/apps/irasuto](https://joulev.dev/apps/irasuto).
 
 ## License
 
-Code in this template is public domain via [Unlicense](./LICENSE). Feel free to remove or replace for your own project.
+Add a `LICENSE` file (MIT is the usual choice for a personal open-source project) and name it here.# Kura
 
-## Ecosystem
+蔵 (kura) means storehouse. Kura is a monorepo of small open-source apps, each doing one thing well, all sharing one design language.
 
-- [@tanstack/intent](https://tanstack.com/intent/latest/docs/getting-started/quick-start-consumers) - Up-to-date skills for your AI agents, auto-synchronized from your installed dependencies.
-- [awesome-tanstack-start](https://github.com/Balastrong/awesome-tanstack-start) - A curated list of awesome resources for TanStack Start.
-- [shadcn/ui Directory](https://ui.shadcn.com/docs/directory), [shoogle.dev](https://shoogle.dev/) - Component directories & registries for shadcn/ui.
+It is a personal project: the apps are built for my own daily use, and to learn and practise modern full-stack tooling. Anyone is welcome to look around and try the demos.
 
-## Related templates
+## Apps
 
-- [mugnavo/cove](https://github.com/mugnavo/cove) - The original minimal version that this template is based on.
-- [tsu-moe/tsu-stack](https://github.com/tsu-moe/tsu-stack) - An opinionated and batteries-included monorepo template from Luzefiru, built on cove-monorepo, with Paraglide.js (i18n), Hono, oRPC, and more.
+| App             | What it does                                                                                                                                                               | Status      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| **Kagami** (鏡) | A collection of small browser-only developer tools. Starts with a JSON explorer: text view and collapsible tree view, large files parsed in a Web Worker, command palette. | In progress |
+| **Hondana**     | Reading tracker. Imports Goodreads CSV and Kindle highlights (`My Clippings.txt`).                                                                                         | Planned     |
+| **Garō** (画廊) | Anime illustration gallery. Public to view, only the owner can add images, every image credits its source.                                                                 | Planned     |
+| **Shiori**      | Bookmarks for developer resources.                                                                                                                                         | Planned     |
+| **Miru**        | Anime watchlist.                                                                                                                                                           | Planned     |
+
+Each app lives in `apps/<name>` and deploys on its own.
+
+## Design
+
+One look across every app, kept in `packages/ui`: warm paper and ink neutrals with a matcha green accent, serif page titles, and light and dark themes. Components come from [shadcn/ui](https://ui.shadcn.com/).
+
+## Stack
+
+- [React](https://react.dev), TanStack [Start](https://tanstack.com/start/latest), [Router](https://tanstack.com/router/latest) and [Query](https://tanstack.com/query/latest)
+- [Tailwind CSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) on [Base UI](https://base-ui.com/)
+- [Drizzle ORM](https://orm.drizzle.team/) and PostgreSQL, [Better Auth](https://better-auth.com/)
+- [Vite Plus](https://viteplus.dev/) (`vp`), [Nitro](https://nitro.build/), Vitest, Playwright
+- [Varlock](https://varlock.dev/) for environment variables, [evlog](https://www.evlog.dev/) for logging
+
+```
+├── apps
+│    └── kagami      # Developer tools (TanStack Start)
+├── packages
+│    ├── auth        # Better Auth
+│    ├── db          # Drizzle ORM, Drizzle Kit, PostgreSQL
+│    ├── logger      # Shared logging and structured errors
+│    └── ui          # shadcn/ui components and shared styles
+└── tools
+     └── tsconfig    # Shared TypeScript config
+```
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org/en/download) 26 or newer (see `.nvmrc`), [pnpm](https://pnpm.io/installation) 12 and [Vite Plus](https://viteplus.dev/guide/#install-vp).
+
+```sh
+pnpm install
+```
+
+1. Create `apps/kagami/.env.local` from [`.env.schema`](./apps/kagami/.env.schema), then check it:
+
+   ```sh
+   vpr env:load
+   ```
+
+2. Apply the database migrations (needs a running PostgreSQL):
+
+   ```sh
+   vpr db migrate
+   ```
+
+3. Start the dev server at [http://localhost:3000](http://localhost:3000):
+
+   ```sh
+   vpr dev
+   ```
+
+To also start a local PostgreSQL with Docker Compose, use `./dev.sh` (or `./dev.sh kagami` for one app).
+
+## Scripts
+
+| Command                  | What it does                  |
+| ------------------------ | ----------------------------- |
+| `vpr dev`                | Run all apps in dev mode      |
+| `vpr lint`               | Oxlint with type checks       |
+| `vpr format`             | Format with Oxfmt             |
+| `vpr test`               | Unit tests (Vitest)           |
+| `vpr test:e2e`           | End-to-end tests (Playwright) |
+| `vpr ui add <component>` | Add a shadcn/ui component     |
+| `vpr fallow`             | Find dead code                |
+
+CI runs format, lint, tests and build on every pull request.
+
+## Deploying
+
+Nitro builds for many hosts. Each app is deployed separately, for example Kagami to Vercel with its root directory set to `apps/kagami`.
+
+## Credits
+
+Started from the [Cove Stack](https://github.com/mugnavo/cove-monorepo) monorepo template. Design inspiration for the gallery's reposting page comes from [joulev.dev/apps/irasuto](https://joulev.dev/apps/irasuto).
+
+## License
+
+Add a `LICENSE` file (MIT is the usual choice for a personal open-source project) and name it here.
