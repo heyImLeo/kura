@@ -24,7 +24,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         name: "description",
-        content: "A TanStack Start project scaffolded with create-cove.",
+        content: "Small developer tools by Leo.",
       },
     ],
     links: [
