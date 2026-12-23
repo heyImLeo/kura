@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { IntroPage } from "#/components/_DELETE_ME_intro-page/intro-page.tsx";
-
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
@@ -13,5 +11,5 @@ function HomePage() {
    *
    * Happy coding!
    */
-  return <IntroPage />;
+  return 'Hello World';
 }
