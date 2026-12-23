@@ -35,6 +35,7 @@
 - [Testing](.agents/testing.md) - What to test, Vitest/Playwright boundaries, commands
 - [TypeScript conventions](.agents/typescript.md) - Casting rules, prefer type inference
 - [Workflow](.agents/workflow.md) - Workflow commands, validation approach
+- [Product plan](.agents/product-plan.md) - What Kura is, the planned apps, design language, and how to work with me
 
 <!-- intent-skills:start -->
 
