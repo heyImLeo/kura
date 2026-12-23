@@ -92,4 +92,4 @@ Started from the [Cove Stack](https://github.com/mugnavo/cove-monorepo) monorepo
 
 ## License
 
-Released under the Unlicense, see LICENSE.
+Released under the Unlicense, see [LICENSE](./LICENSE).
