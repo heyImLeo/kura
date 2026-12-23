@@ -5,6 +5,7 @@
   "scripts": {
     "build": "vp run --recursive build",
     "build:web": "vp run web#build",
+    "cm": "cz",
     "dev": "vp run --recursive --parallel dev",
     "dev:web": "vp run --filter=@repo/web dev",
     "lint": "vp lint --type-aware --type-check",
