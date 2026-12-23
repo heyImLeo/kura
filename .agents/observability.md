@@ -12,7 +12,7 @@ Do not add permanent application logs merely as a routine part of implementation
 - Do not call `emit()` for request work. Nitro emits the completed wide event after the response finishes.
 - Import `createError` and `parseError` from `@repo/logger`. Throw `createError({ message, status, why, fix, link })` for expected failures at server boundaries; its `status` becomes the response status and the event's status. A plain `Error` means an unexpected failure and is recorded as a 500. Use `parseError(error)` where callers need the safe structured fields.
 - When translating a caught error into a user-facing one, pass the original as `cause` in server functions; Start sends only `message` to the client. Server routes answer with the error's JSON, which includes `cause.message`, so put diagnostics there in `internal` instead.
-- Do not catch an unexpected error only to call `log.error()` and rethrow it. Add useful context with `log.set()` and let the global error middleware in `apps/web/src/start.ts` record the failure once; catch only to recover, translate the error, or add behavior the global handler cannot provide.
+- Do not catch an unexpected error only to call `log.error()` and rethrow it. Add useful context with `log.set()` and let the global error middleware in `apps/kagami/src/start.ts` record the failure once; catch only to recover, translate the error, or add behavior the global handler cannot provide.
 - Never log secrets, credentials, raw tokens, or unnecessary personal data. Treat full URLs and query strings, IP addresses, user agents, request bodies, and complete user/session records as sensitive; prefer stable IDs and explicitly allowlisted fields. Put private diagnostic values in `createError({ internal: ... })`, not client-visible fields. The Nitro module logs each request's URL pathname, so never put secrets in paths.
 - Await work that contributes to the request event. The Nitro v3 integration does not support `log.fork()`.
 - Context set from component `useSuspenseQuery` calls during streaming SSR arrives after Nitro has emitted the page's event, so it is dropped. Put context that must reach the page event in `beforeLoad` or a loader.
@@ -32,7 +32,7 @@ throw createError({
 });
 ```
 
-Framework wiring stays in `apps/web`: `nitro.config.ts` registers the Nitro v3 module, and `src/start.ts` installs global middleware that records failed requests and server functions with their real status. It also restores Start's server-function CSRF guard, which a custom `start.ts` otherwise replaces; keep `createCsrfMiddleware` when editing it. Do not add per-function error logging: throw and let that middleware record the failure once. Better Auth turns its own errors into responses, so `onAPIError.onError` in `packages/auth/src/auth.ts` records the unexpected ones.
+Framework wiring stays in `apps/kagami`: `nitro.config.ts` registers the Nitro v3 module, and `src/start.ts` installs global middleware that records failed requests and server functions with their real status. It also restores Start's server-function CSRF guard, which a custom `start.ts` otherwise replaces; keep `createCsrfMiddleware` when editing it. Do not add per-function error logging: throw and let that middleware record the failure once. Better Auth turns its own errors into responses, so `onAPIError.onError` in `packages/auth/src/auth.ts` records the unexpected ones.
 
 ### Event fields
 
@@ -70,7 +70,7 @@ try {
 }
 ```
 
-Call `initLogger()` once at the entry point of a standalone process. Do not call it in request handlers or in `apps/web`; the Nitro module initializes evlog there. Use the simple `log` API from `@repo/logger/server` only for rare one-off lifecycle events where a progressively built wide event would add no value.
+Call `initLogger()` once at the entry point of a standalone process. Do not call it in request handlers or in `apps/kagami`; the Nitro module initializes evlog there. Use the simple `log` API from `@repo/logger/server` only for rare one-off lifecycle events where a progressively built wide event would add no value.
 
 `DEFAULT_REDACT_CONFIG` redacts common credential fields in every configured server integration. It is a backstop, not permission to add raw headers, cookies, request bodies, or full records to log context.
 

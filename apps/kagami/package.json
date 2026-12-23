@@ -1,5 +1,5 @@
 {
-  "name": "@repo/web",
+  "name": "@repo/kagami",
   "private": true,
   "type": "module",
   "imports": {

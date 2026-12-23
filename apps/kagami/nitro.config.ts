@@ -12,7 +12,7 @@ export default defineConfig({
   },
   modules: [
     evlog({
-      env: { service: "web" },
+      env: { service: "kagami" },
       redact: DEFAULT_REDACT_CONFIG,
     }),
   ],

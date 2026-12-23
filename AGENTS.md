@@ -12,7 +12,7 @@
 ## Environment variables
 
 - Treat each app's `.env.schema` as the environment-variable source of truth. In application code, import `ENV` from `varlock/env` instead of reading `process.env` directly.
-- Each runnable app owns its `.env.schema` and `.env.local`; for example, the TanStack Start web app's files are in `apps/web`. Local values are never committed or read by agents. Update the schema first, then ask the developer to add any local or secret values.
+- Each runnable app owns its `.env.schema` and `.env.local`; for example, the TanStack Start web app's files are in `apps/kagami`. Local values are never committed or read by agents. Update the schema first, then ask the developer to add any local or secret values.
 - Validate changes with `vp exec varlock load --agent --path <app>`; this safely redacts sensitive values. `env.d.ts` is generated from the schema and ignored by Git.
 - Shared implementation packages consume the owning app's generated environment types rather than owning package schemas.
 
@@ -35,6 +35,7 @@
 - [Testing](.agents/testing.md) - What to test, Vitest/Playwright boundaries, commands
 - [TypeScript conventions](.agents/typescript.md) - Casting rules, prefer type inference
 - [Workflow](.agents/workflow.md) - Workflow commands, validation approach
+- [Product plan](.agents/product-plan.md) - What Kura is, the planned apps, design language, and how to work with me
 
 <!-- intent-skills:start -->
 

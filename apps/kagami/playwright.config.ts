@@ -7,7 +7,7 @@ const baseURL = `http://localhost:${PORT}`;
 
 export default defineConfig({
   testDir: "./e2e",
-  outputDir: "../../.cache/playwright/web",
+  outputDir: "../../.cache/playwright/kagami",
   use: {
     baseURL,
     trace: "retain-on-failure",
