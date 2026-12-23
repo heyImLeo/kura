@@ -14,7 +14,7 @@ pnpm create cove -t monorepo
 
 ```sh
 ├── apps
-│    ├── web                    # TanStack Start web app
+│    ├── kagami                  # TanStack Start web app
 ├── packages
 │    ├── auth                   # Better Auth
 │    ├── db                     # Drizzle ORM + Drizzle Kit + PostgreSQL
@@ -43,7 +43,7 @@ pnpm create cove -t monorepo
    pnpm create cove -t monorepo
    ```
 
-2. Create a `.env.local` file in `apps/web/` with your values, based on [`.env.schema`](./apps/web/.env.schema), then validate them:
+2. Create a `.env.local` file in `apps/kagami/` with your values, based on [`.env.schema`](./apps/kagami/.env.schema), then validate them:
 
    ```sh
    vpr env:load
@@ -72,12 +72,12 @@ pnpm create cove -t monorepo
 > ```sh
 > ./dev.sh # runs "vp run --recursive --parallel dev"
 > # or
-> ./dev.sh web # runs "vp run --filter=@repo/web dev"
+> ./dev.sh kagami # runs "vp run --filter=@repo/kagami dev"
 > ```
 
 ## Environment variables
 
-[Varlock](https://varlock.dev/) keeps the environment-variable contract in `apps/web/.env.schema` and generates types from it. Put local values, including secrets, in the uncommitted `apps/web/.env.local`, then run `vpr env:load` to validate them.
+[Varlock](https://varlock.dev/) keeps the environment-variable contract in `apps/kagami/.env.schema` and generates types from it. Put local values, including secrets, in the uncommitted `apps/kagami/.env.local`, then run `vpr env:load` to validate them.
 
 In application code, `import { ENV } from "varlock/env"` instead of reading `process.env` directly.
 
@@ -89,7 +89,7 @@ When adding another runnable app (e.g. a separate Hono server), provide it with 
 
 ## Deploying to production
 
-The [vite config](./apps/web/vite.config.ts) is configured to use Nitro by default, which supports many [deployment presets](https://nitro.build/deploy) like Netlify, Vercel, Node.js, and more.
+The [vite config](./apps/kagami/vite.config.ts) is configured to use Nitro by default, which supports many [deployment presets](https://nitro.build/deploy) like Netlify, Vercel, Node.js, and more.
 
 Refer to the [TanStack Start hosting docs](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) for more information.
 
@@ -117,7 +117,7 @@ Check the root [package.json](./package.json) and each workspace package's `pack
 #### Utilities
 
 - [`/auth/src/tanstack/middleware.ts`](./packages/auth/src/tanstack/middleware.ts) - Sample middleware for enforcing authentication on server functions & API routes.
-- [`/web/src/components/theme-toggle.tsx`](./apps/web/src/components/theme-toggle.tsx), [`/ui/lib/theme-provider.tsx`](./packages/ui/lib/theme-provider.tsx) - A theme toggle and provider for toggling between light and dark mode.
+- [`/web/src/components/theme-toggle.tsx`](./apps/kagami/src/components/theme-toggle.tsx), [`/ui/lib/theme-provider.tsx`](./packages/ui/lib/theme-provider.tsx) - A theme toggle and provider for toggling between light and dark mode.
 
 #### Testing
 
