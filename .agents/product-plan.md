@@ -33,3 +33,18 @@ Build order: Kagami first. Do not start the others unless I say so.
 - I write the app code myself. Default to explaining, answering questions and reviewing my changes. Write or change code only when I ask.
 - When asked to review, list real problems first (bugs, risks), then small suggestions. Keep it short.
 - Match the existing code style and the guidelines in `AGENTS.md`. Do not add dependencies without asking.
+
+## Design references
+
+The approved UI screens are Claude artifacts in my claude.ai account. Read them with the artifact tools before building any UI. Do not redesign from memory.
+
+- **Kagami UI screens** (artifact ID `7b29c674-de8a-42e9-ba66-131f3813ff47`): 20 boards, light and dark. Desktop: Home, Explorer, Collapsed sidebar, Command palette, JWT view, Empty state, Error state. Mobile: Home, Explorer, Menu.
+- **Portfolio UI screens** (artifact ID `f40f9fa9-c139-4f5a-9f29-861d4f589687`): personal site. Still on the old indigo colors, so take layout only and use the matcha theme from "Design" above.
+
+How to use them:
+
+- List the artifact's files first, then read the board for the screen you are building. Match layout, spacing, copy and states.
+- If a board and this file disagree on colors, this file wins.
+- If the artifact tools are not available in the session, say so and ask me. Do not guess the design.
+- The boards are static HTML mockups. Rebuild them with shadcn components from `@repo/ui`; do not copy their inline styles.
+- Do not edit or republish the artifacts unless I ask.
