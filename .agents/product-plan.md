@@ -27,6 +27,8 @@ Build order: Kagami first. Do not start the others unless I say so.
 - Buttons, chips and inputs are pill-shaped; panels and cards use about 12px radius (`--radius: 0.75rem`).
 - Use shadcn components from `@repo/ui` only. The Kagami shell is a shadcn `Sidebar` (`collapsible="icon"`) with a `SidebarTrigger`, plus a dark mode toggle.
 - Set colors as tokens in `packages/ui/styles/base.css`, never hardcoded in components.
+- Error messages use `--destructive-text`, not `--destructive` (it fails contrast on the error tint). Use it for destructive button and menu text too; `--destructive` is for tints, borders and icons.
+- Sidebar is 240px open and 64px collapsed. Set `--sidebar-width` and `--sidebar-width-icon` on `SidebarProvider`.
 
 ## How to work with me
 

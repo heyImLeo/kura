@@ -2,8 +2,9 @@
 @source "./";
 
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-serif);
   --font-sans: "Inter Variable", sans-serif;
 }
